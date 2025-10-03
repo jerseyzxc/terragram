@@ -1,0 +1,53 @@
+{
+  "format_version": "1.1",
+  "terraform_version": "1.5.7",
+  "planned_values": {
+    "root_module": {
+      "resources": []
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": []
+    }
+  },
+  "moved_resources": [
+    {
+      "source": "module.old.azurerm_storage_account.sa",
+      "destination": "module.new.azurerm_storage_account.sa"
+    }
+  ],
+  "resource_changes": [
+    {
+      "address": "module.new.azurerm_storage_account.sa",
+      "type": "azurerm_storage_account",
+      "name": "sa",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "resource_group_name": "rg-moved",
+          "id": "/subscriptions/123/resourceGroups/rg-moved/providers/Microsoft.Storage/storageAccounts/sanew"
+        }
+      }
+    },
+    {
+      "address": "module.old.azurerm_storage_account.sa",
+      "type": "azurerm_storage_account",
+      "name": "sa",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "resource_group_name": "rg-old"
+        },
+        "after": null
+      }
+    }
+  ]
+}
