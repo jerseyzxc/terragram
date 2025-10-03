@@ -1,0 +1,41 @@
+{
+  "manifestVersion": 1,
+  "id": "terraform-plan-diagram",
+  "version": "1.0.0",
+  "name": "Terraform Plan Diagram",
+  "publisher": "sample-publisher",
+  "description": "Visualise Terraform plan changes for Azure resources inside Azure Pipelines.",
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "categories": ["Azure Pipelines"],
+  "icons": {
+    "default": "images/logo.svg"
+  },
+  "files": [
+    {
+      "path": "task"
+    },
+    {
+      "path": "icons"
+    },
+    {
+      "path": "samples"
+    },
+    {
+      "path": "images"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "terraform-plan-diagram-task",
+      "type": "ms.vss-distributed-task.task",
+      "targets": ["ms.vss-distributed-task.tasks"],
+      "properties": {
+        "name": "task"
+      }
+    }
+  ]
+}

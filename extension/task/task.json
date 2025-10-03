@@ -1,0 +1,116 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
+  "id": "5d3c4c4c-63f6-4a5f-8f8f-33a0c0041f77",
+  "name": "TerraformPlanDiagram",
+  "friendlyName": "Terraform Plan Diagram",
+  "description": "Render an action-aware diagram from a Terraform plan and publish it to the pipeline summary.",
+  "author": "Terraform Plan Diagram",
+  "helpMarkDown": "See README for usage instructions.",
+  "category": "Utility",
+  "visibility": ["Build", "Release"],
+  "runsOn": ["Agent"],
+  "version": {
+    "Major": 1,
+    "Minor": 0,
+    "Patch": 0
+  },
+  "instanceNameFormat": "Terraform Plan Diagram $(planPath)",
+  "inputs": [
+    {
+      "name": "planPath",
+      "type": "filePath",
+      "label": "Terraform plan path",
+      "required": true,
+      "helpMarkDown": "Path to the Terraform plan file (.tfplan or JSON)."
+    },
+    {
+      "name": "isJson",
+      "type": "boolean",
+      "label": "Plan is JSON",
+      "defaultValue": "false",
+      "helpMarkDown": "Set to true when planPath already points to JSON produced by terraform show -json."
+    },
+    {
+      "name": "grouping",
+      "type": "pickList",
+      "label": "Grouping",
+      "defaultValue": "resourceGroup",
+      "options": {
+        "resourceGroup": "Resource group",
+        "module": "Module",
+        "subscription": "Subscription"
+      },
+      "helpMarkDown": "Primary grouping in the diagram."
+    },
+    {
+      "name": "showUnchangedContext",
+      "type": "boolean",
+      "label": "Include unchanged context",
+      "defaultValue": "true",
+      "helpMarkDown": "Include unchanged neighbour resources for context."
+    },
+    {
+      "name": "failOnDestroy",
+      "type": "boolean",
+      "label": "Fail on delete/replace",
+      "defaultValue": "false",
+      "helpMarkDown": "Fail the task when delete or replace actions are present."
+    },
+    {
+      "name": "outputDir",
+      "type": "string",
+      "label": "Output directory",
+      "defaultValue": "$(Build.SourcesDirectory)/tf-diagram",
+      "helpMarkDown": "Directory to write Mermaid, SVG, PNG and summary files."
+    },
+    {
+      "name": "theme",
+      "type": "pickList",
+      "label": "Theme",
+      "defaultValue": "dark",
+      "options": {
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "helpMarkDown": "Diagram theme."
+    },
+    {
+      "name": "render",
+      "type": "multiSelectPickList",
+      "label": "Render outputs",
+      "defaultValue": "svg,png",
+      "options": {
+        "mermaid": "Mermaid",
+        "svg": "SVG",
+        "png": "PNG"
+      },
+      "helpMarkDown": "Output formats to render."
+    },
+    {
+      "name": "collapseModules",
+      "type": "boolean",
+      "label": "Collapse module paths",
+      "defaultValue": "true",
+      "helpMarkDown": "Shorten module paths in node labels."
+    },
+    {
+      "name": "maxNodes",
+      "type": "int",
+      "label": "Maximum nodes",
+      "defaultValue": "800",
+      "helpMarkDown": "Maximum nodes rendered before truncation."
+    },
+    {
+      "name": "terraformPath",
+      "type": "string",
+      "label": "Terraform executable",
+      "defaultValue": "terraform",
+      "helpMarkDown": "Path to the terraform binary."
+    }
+  ],
+  "execution": {
+    "Node16": {
+      "target": "dist/task/index.js"
+    }
+  }
+}

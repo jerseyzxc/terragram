@@ -1,0 +1,94 @@
+{
+  "format_version": "1.1",
+  "terraform_version": "1.5.7",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "values": {
+            "name": "rg-app-eu",
+            "id": "/subscriptions/123/resourceGroups/rg-app-eu"
+          },
+          "depends_on": []
+        },
+        {
+          "address": "azurerm_storage_account.sa",
+          "type": "azurerm_storage_account",
+          "name": "sa",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "values": {
+            "resource_group_name": "rg-app-eu",
+            "id": "/subscriptions/123/resourceGroups/rg-app-eu/providers/Microsoft.Storage/storageAccounts/sapp"
+          },
+          "depends_on": [
+            "azurerm_resource_group.rg"
+          ]
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "expressions": {}
+        },
+        {
+          "address": "azurerm_storage_account.sa",
+          "type": "azurerm_storage_account",
+          "name": "sa",
+          "expressions": {
+            "depends_on": {
+              "references": [
+                "azurerm_resource_group.rg"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "rg-app-eu",
+          "location": "westeurope",
+          "id": "/subscriptions/123/resourceGroups/rg-app-eu"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.sa",
+      "type": "azurerm_storage_account",
+      "name": "sa",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "resource_group_name": "rg-app-eu",
+          "account_tier": "Standard",
+          "id": "/subscriptions/123/resourceGroups/rg-app-eu/providers/Microsoft.Storage/storageAccounts/sapp"
+        }
+      }
+    }
+  ]
+}

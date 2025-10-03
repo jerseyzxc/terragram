@@ -1,0 +1,183 @@
+{
+  "format_version": "1.1",
+  "terraform_version": "1.5.7",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_storage_account.sa_1",
+          "type": "azurerm_storage_account",
+          "name": "sa_1",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "values": {
+            "resource_group_name": "rg-bulk",
+            "id": "/subscriptions/123/resourceGroups/rg-bulk/providers/Microsoft.Storage/storageAccounts/sa1"
+          },
+          "depends_on": []
+        },
+        {
+          "address": "azurerm_storage_account.sa_2",
+          "type": "azurerm_storage_account",
+          "name": "sa_2",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "values": {
+            "resource_group_name": "rg-bulk",
+            "id": "/subscriptions/123/resourceGroups/rg-bulk/providers/Microsoft.Storage/storageAccounts/sa2"
+          },
+          "depends_on": []
+        },
+        {
+          "address": "azurerm_storage_account.sa_3",
+          "type": "azurerm_storage_account",
+          "name": "sa_3",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "values": {
+            "resource_group_name": "rg-bulk",
+            "id": "/subscriptions/123/resourceGroups/rg-bulk/providers/Microsoft.Storage/storageAccounts/sa3"
+          },
+          "depends_on": []
+        },
+        {
+          "address": "azurerm_storage_account.sa_4",
+          "type": "azurerm_storage_account",
+          "name": "sa_4",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "values": {
+            "resource_group_name": "rg-bulk",
+            "id": "/subscriptions/123/resourceGroups/rg-bulk/providers/Microsoft.Storage/storageAccounts/sa4"
+          },
+          "depends_on": []
+        },
+        {
+          "address": "azurerm_storage_account.sa_5",
+          "type": "azurerm_storage_account",
+          "name": "sa_5",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "values": {
+            "resource_group_name": "rg-bulk",
+            "id": "/subscriptions/123/resourceGroups/rg-bulk/providers/Microsoft.Storage/storageAccounts/sa5"
+          },
+          "depends_on": []
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_storage_account.sa_1",
+          "type": "azurerm_storage_account",
+          "name": "sa_1"
+        },
+        {
+          "address": "azurerm_storage_account.sa_2",
+          "type": "azurerm_storage_account",
+          "name": "sa_2"
+        },
+        {
+          "address": "azurerm_storage_account.sa_3",
+          "type": "azurerm_storage_account",
+          "name": "sa_3"
+        },
+        {
+          "address": "azurerm_storage_account.sa_4",
+          "type": "azurerm_storage_account",
+          "name": "sa_4"
+        },
+        {
+          "address": "azurerm_storage_account.sa_5",
+          "type": "azurerm_storage_account",
+          "name": "sa_5"
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "azurerm_storage_account.sa_1",
+      "type": "azurerm_storage_account",
+      "name": "sa_1",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "resource_group_name": "rg-bulk"
+        },
+        "after": {
+          "resource_group_name": "rg-bulk"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.sa_2",
+      "type": "azurerm_storage_account",
+      "name": "sa_2",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "resource_group_name": "rg-bulk"
+        },
+        "after": {
+          "resource_group_name": "rg-bulk"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.sa_3",
+      "type": "azurerm_storage_account",
+      "name": "sa_3",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "resource_group_name": "rg-bulk"
+        },
+        "after": {
+          "resource_group_name": "rg-bulk"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.sa_4",
+      "type": "azurerm_storage_account",
+      "name": "sa_4",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "resource_group_name": "rg-bulk"
+        },
+        "after": {
+          "resource_group_name": "rg-bulk"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.sa_5",
+      "type": "azurerm_storage_account",
+      "name": "sa_5",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "resource_group_name": "rg-bulk"
+        },
+        "after": {
+          "resource_group_name": "rg-bulk"
+        }
+      }
+    }
+  ]
+}

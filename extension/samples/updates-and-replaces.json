@@ -1,0 +1,138 @@
+{
+  "format_version": "1.1",
+  "terraform_version": "1.5.7",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "values": {
+            "name": "rg-app-us",
+            "id": "/subscriptions/123/resourceGroups/rg-app-us"
+          },
+          "depends_on": []
+        },
+        {
+          "address": "azurerm_linux_virtual_machine.vm",
+          "type": "azurerm_linux_virtual_machine",
+          "name": "vm",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "values": {
+            "resource_group_name": "rg-app-us",
+            "id": "/subscriptions/123/resourceGroups/rg-app-us/providers/Microsoft.Compute/virtualMachines/vm1"
+          },
+          "depends_on": [
+            "azurerm_resource_group.rg",
+            "azurerm_network_interface.nic"
+          ]
+        },
+        {
+          "address": "azurerm_network_interface.nic",
+          "type": "azurerm_network_interface",
+          "name": "nic",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "values": {
+            "resource_group_name": "rg-app-us",
+            "id": "/subscriptions/123/resourceGroups/rg-app-us/providers/Microsoft.Network/networkInterfaces/nic1"
+          },
+          "depends_on": [
+            "azurerm_resource_group.rg"
+          ]
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "type": "azurerm_resource_group",
+          "name": "rg"
+        },
+        {
+          "address": "azurerm_network_interface.nic",
+          "type": "azurerm_network_interface",
+          "name": "nic",
+          "expressions": {
+            "depends_on": {
+              "references": [
+                "azurerm_resource_group.rg"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_linux_virtual_machine.vm",
+          "type": "azurerm_linux_virtual_machine",
+          "name": "vm",
+          "expressions": {
+            "depends_on": {
+              "references": [
+                "azurerm_resource_group.rg",
+                "azurerm_network_interface.nic"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "azurerm_network_interface.nic",
+      "type": "azurerm_network_interface",
+      "name": "nic",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "ip_configuration": [
+            {
+              "name": "primary",
+              "subnet_id": "old"
+            }
+          ]
+        },
+        "after": {
+          "ip_configuration": [
+            {
+              "name": "primary",
+              "subnet_id": "new"
+            }
+          ],
+          "resource_group_name": "rg-app-us"
+        }
+      }
+    },
+    {
+      "address": "azurerm_linux_virtual_machine.vm",
+      "type": "azurerm_linux_virtual_machine",
+      "name": "vm",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "size": "Standard_B2ms"
+        },
+        "after": {
+          "size": "Standard_D2s_v5",
+          "resource_group_name": "rg-app-us"
+        },
+        "replace_paths": [
+          [
+            "size"
+          ]
+        ]
+      }
+    }
+  ]
+}
